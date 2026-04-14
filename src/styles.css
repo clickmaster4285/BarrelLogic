@@ -29,10 +29,10 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
+  --color-wine: var(--wine);
+  --color-wine-deep: var(--wine-deep);
   --color-gold: var(--gold);
   --color-gold-light: var(--gold-light);
-  --color-wine: var(--wine);
-  --color-wine-light: var(--wine-light);
   --color-burgundy: var(--burgundy);
   --color-cream: var(--cream);
   --font-serif: 'Playfair Display', Georgia, serif;
@@ -41,31 +41,38 @@
 
 :root {
   --radius: 0.5rem;
-  --background: oklch(0.13 0.01 30);
-  --foreground: oklch(0.93 0.01 80);
-  --card: oklch(0.16 0.015 30);
-  --card-foreground: oklch(0.93 0.01 80);
-  --popover: oklch(0.16 0.015 30);
-  --popover-foreground: oklch(0.93 0.01 80);
-  --primary: oklch(0.45 0.15 15);
-  --primary-foreground: oklch(0.95 0.01 80);
-  --secondary: oklch(0.22 0.02 30);
-  --secondary-foreground: oklch(0.90 0.01 80);
-  --muted: oklch(0.20 0.015 30);
-  --muted-foreground: oklch(0.65 0.02 60);
-  --accent: oklch(0.78 0.12 85);
-  --accent-foreground: oklch(0.13 0.01 30);
+  /* Deep dark background with wine undertone */
+  --background: oklch(0.12 0.02 15);
+  --foreground: oklch(0.92 0.02 60);
+  /* Card surfaces */
+  --card: oklch(0.16 0.03 15);
+  --card-foreground: oklch(0.92 0.02 60);
+  --popover: oklch(0.16 0.03 15);
+  --popover-foreground: oklch(0.92 0.02 60);
+  /* Primary = Wine Red */
+  --primary: oklch(0.42 0.18 18);
+  --primary-foreground: oklch(0.95 0.01 60);
+  /* Secondary = darker wine */
+  --secondary: oklch(0.22 0.06 15);
+  --secondary-foreground: oklch(0.90 0.02 60);
+  /* Muted */
+  --muted: oklch(0.20 0.03 15);
+  --muted-foreground: oklch(0.62 0.03 40);
+  /* Accent = Gold */
+  --accent: oklch(0.78 0.14 85);
+  --accent-foreground: oklch(0.13 0.02 15);
   --destructive: oklch(0.55 0.22 25);
-  --destructive-foreground: oklch(0.95 0.01 80);
-  --border: oklch(0.28 0.02 30);
-  --input: oklch(0.22 0.02 30);
-  --ring: oklch(0.78 0.12 85);
-  --gold: oklch(0.78 0.12 85);
+  --destructive-foreground: oklch(0.95 0.01 60);
+  --border: oklch(0.25 0.04 15);
+  --input: oklch(0.20 0.03 15);
+  --ring: oklch(0.42 0.18 18);
+  /* Custom wine palette */
+  --wine: oklch(0.42 0.18 18);
+  --wine-deep: oklch(0.30 0.14 15);
+  --gold: oklch(0.78 0.14 85);
   --gold-light: oklch(0.85 0.10 85);
-  --wine: oklch(0.35 0.15 15);
-  --wine-light: oklch(0.45 0.15 15);
-  --burgundy: oklch(0.30 0.12 20);
-  --cream: oklch(0.92 0.03 80);
+  --burgundy: oklch(0.25 0.10 15);
+  --cream: oklch(0.92 0.03 70);
 }
 
 @layer base {
@@ -89,24 +96,29 @@
     -webkit-text-fill-color: transparent;
     background-clip: text;
   }
-  .bg-gradient-wine {
-    background: linear-gradient(180deg, var(--wine) 0%, var(--background) 100%);
-  }
-  .bg-gradient-dark {
-    background: linear-gradient(180deg, var(--background) 0%, oklch(0.10 0.01 30) 100%);
-  }
-  .border-gold {
-    border-color: var(--gold);
+  .text-gradient-wine {
+    background: linear-gradient(135deg, var(--wine) 0%, oklch(0.50 0.20 20) 50%, var(--wine) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
   }
   .gold-divider {
     width: 80px;
     height: 2px;
     background: linear-gradient(90deg, transparent, var(--gold), transparent);
   }
+  .wine-divider {
+    width: 80px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--wine), transparent);
+  }
   .section-dark {
-    background-color: oklch(0.10 0.01 30);
+    background-color: oklch(0.10 0.015 15);
   }
   .section-wine {
     background-color: var(--burgundy);
+  }
+  .bg-wine-gradient {
+    background: linear-gradient(135deg, var(--wine-deep) 0%, var(--burgundy) 50%, oklch(0.15 0.02 15) 100%);
   }
 }
