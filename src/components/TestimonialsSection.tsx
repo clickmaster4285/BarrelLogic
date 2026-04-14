@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 
 const testimonials = [
   {
-    quote: "Clickmasters transformed our winery operations. The elegance of their software matches the quality of our wines.",
+    quote: "BarrelLogic transformed our winery operations. The elegance of their software matches the quality of our wines.",
     name: "Isabella Rossi",
     role: "Owner, Rossi Family Vineyards",
   },

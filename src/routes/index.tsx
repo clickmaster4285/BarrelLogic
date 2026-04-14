@@ -18,9 +18,9 @@ export const Route = createFileRoute("/")({
   component: Index,
   head: () => ({
     meta: [
-      { title: "Clickmasters — Winery & Vineyard Software Solutions" },
+      { title: "BarrelLogic — Winery & Vineyard Software Solutions" },
       { name: "description", content: "Smart digital solutions for modern wineries & vineyards. Batch tracking, inventory management, POS integration, and more." },
-      { property: "og:title", content: "Clickmasters — Refine Your Craft. Elevate Your Business." },
+      { property: "og:title", content: "BarrelLogic — Refine Your Craft. Elevate Your Business." },
       { property: "og:description", content: "Smart digital solutions for modern wineries & vineyards." },
     ],
   }),

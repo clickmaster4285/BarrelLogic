@@ -33,7 +33,7 @@ export default function HowItWorksSection() {
         <div className="grid md:grid-cols-4 gap-6">
           {steps.map((s, i) => (
             <div key={i} className="anim relative">
-              <span className="text-5xl font-serif font-bold text-wine/30">{s.num}</span>
+              <span className="text-5xl font-serif font-bold text-background">{s.num}</span>
               <h3 className="font-serif text-xl font-semibold text-foreground mt-2 mb-2">{s.title}</h3>
               <p className="text-muted-foreground text-sm leading-relaxed">{s.desc}</p>
               {i < steps.length - 1 && (

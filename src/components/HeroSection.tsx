@@ -48,7 +48,7 @@ export default function HeroSection() {
 
       <div className="relative z-10 flex flex-col items-center justify-center h-full text-center px-6 max-w-4xl mx-auto">
         <div className="wine-divider mx-auto mb-8 hero-anim" />
-        <h1 className="hero-anim font-serif text-5xl md:text-7xl lg:text-8xl font-bold leading-tight tracking-tight">
+        <h1 className="hero-anim font-serif text-5xl md:text-6xl lg:text-6xl font-bold leading-tight tracking-tight">
           <span className="text-gradient-gold">Refine Your Craft.</span>
           <br />
           <span className="text-foreground">Elevate Your Business.</span>
