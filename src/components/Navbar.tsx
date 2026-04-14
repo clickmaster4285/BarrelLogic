@@ -35,9 +35,7 @@ export default function Navbar() {
       }`}
     >
       <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
-        <button onClick={() => scrollTo("#hero")} className="font-serif text-2xl tracking-wider">
-          <span className="text-gradient-gold">BarrelLogic</span>
-        </button>
+<button onClick={() => scrollTo("#hero")} className="flex items-center gap-2 font-serif text-2xl tracking-wider">         <img src="/BarrelLogic-icon.png" alt="BarrelLogic" className="h-8 w-8" />         <span className="text-gradient-gold">BarrelLogic</span>     </button>
 
         <div className="hidden lg:flex items-center gap-8">
           {navLinks.map((link) => (

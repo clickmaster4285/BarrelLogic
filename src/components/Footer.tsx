@@ -10,9 +10,7 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
           {/* Brand Column */}
           <div className="space-y-3">
-            <button onClick={() => scrollTo("#hero")} className="font-serif text-2xl tracking-wider">
-              <span className="text-gradient-gold">BarrelLogic</span>
-            </button>
+<button onClick={() => scrollTo("#hero")} className="flex items-center gap-2 font-serif text-2xl tracking-wider">              <img src="/BarrelLogic-icon.png" alt="BarrelLogic" className="h-6 w-6" />             <span className="text-gradient-gold">BarrelLogic</span>          </button>
             <p className="text-muted-foreground text-sm">
               Elevating winery operations through innovative technology solutions.
             </p>
@@ -66,7 +64,7 @@ export default function Footer() {
         {/* Bottom Bar */}
         <div className="pt-8 border-t border-wine/20 flex flex-col md:flex-row items-center justify-between gap-4">
           <p className="text-muted-foreground text-sm">
-            © {new Date().getFullYear()} BarrelLogic. Crafted with precision.
+            © {new Date().getFullYear()} BarrelLogic by Clickmasters. All rights reserved.
           </p>
           <div className="flex gap-6">
             {["Privacy", "Terms", "Careers"].map((l) => (
