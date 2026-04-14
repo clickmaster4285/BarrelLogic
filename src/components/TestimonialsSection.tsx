@@ -1,8 +1,4 @@
-import { useEffect, useState, useRef } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-
-gsap.registerPlugin(ScrollTrigger);
+import { useEffect, useState } from "react";
 
 const testimonials = [
   {
@@ -29,7 +25,6 @@ const testimonials = [
 
 export default function TestimonialsSection() {
   const [current, setCurrent] = useState(0);
-  const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -39,34 +34,34 @@ export default function TestimonialsSection() {
   }, []);
 
   return (
-    <section ref={ref} className="py-24 md:py-32 px-6 section-dark">
+    <section className="py-20 md:py-28 px-6 section-wine">
       <div className="max-w-4xl mx-auto text-center">
-        <p className="text-accent text-sm tracking-[0.3em] uppercase mb-4">Testimonials</p>
-        <h2 className="font-serif text-4xl md:text-5xl font-bold text-foreground mb-16">
+        <p className="text-gold text-sm tracking-[0.3em] uppercase mb-4 font-semibold">Testimonials</p>
+        <h2 className="font-serif text-4xl md:text-5xl font-bold text-foreground mb-14">
           What Our <span className="text-gradient-gold">Clients Say</span>
         </h2>
-        <div className="relative min-h-[200px]">
+        <div className="relative min-h-[220px]">
           {testimonials.map((t, i) => (
             <div
               key={i}
-              className="absolute inset-0 flex flex-col items-center justify-center transition-all duration-700"
-              style={{ opacity: current === i ? 1 : 0, transform: current === i ? "translateY(0)" : "translateY(20px)" }}
+              className="absolute inset-0 flex flex-col items-center justify-center transition-all duration-700 px-4"
+              style={{ opacity: current === i ? 1 : 0, pointerEvents: current === i ? "auto" : "none" }}
             >
-              <p className="font-serif text-2xl md:text-3xl text-foreground italic leading-relaxed mb-8">
+              <p className="font-serif text-xl md:text-2xl text-foreground italic leading-relaxed mb-6">
                 "{t.quote}"
               </p>
-              <div className="gold-divider mx-auto mb-4" />
-              <p className="text-accent font-semibold tracking-wider">{t.name}</p>
+              <div className="wine-divider mx-auto mb-4" />
+              <p className="text-wine font-semibold tracking-wider">{t.name}</p>
               <p className="text-muted-foreground text-sm">{t.role}</p>
             </div>
           ))}
         </div>
-        <div className="flex gap-2 justify-center mt-12">
+        <div className="flex gap-2 justify-center mt-8">
           {testimonials.map((_, i) => (
             <button
               key={i}
               onClick={() => setCurrent(i)}
-              className={`w-2.5 h-2.5 rounded-full transition-all duration-300 ${current === i ? "bg-accent w-8" : "bg-border"}`}
+              className={`h-2.5 rounded-full transition-all duration-300 ${current === i ? "bg-wine w-8" : "bg-border w-2.5"}`}
             />
           ))}
         </div>
