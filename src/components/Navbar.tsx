@@ -16,7 +16,7 @@ export default function Navbar() {
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 50);
-    window.addEventListener("scroll", onScroll);
+    window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
@@ -30,7 +30,7 @@ export default function Navbar() {
     <nav
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
         scrolled
-          ? "bg-background/95 backdrop-blur-md border-b border-border shadow-lg"
+          ? "bg-background/95 backdrop-blur-md border-b border-wine/30 shadow-lg"
           : "bg-transparent"
       }`}
     >
@@ -44,29 +44,22 @@ export default function Navbar() {
             <button
               key={link.href}
               onClick={() => scrollTo(link.href)}
-              className="text-sm tracking-widest uppercase text-muted-foreground hover:text-accent transition-colors duration-300"
+              className="text-sm tracking-widest uppercase text-muted-foreground hover:text-wine transition-colors duration-300"
             >
               {link.label}
             </button>
           ))}
           <button
             onClick={() => scrollTo("#contact")}
-            className="px-6 py-2.5 bg-accent text-accent-foreground text-sm font-semibold tracking-wider uppercase rounded-sm hover:bg-accent/90 transition-colors"
+            className="px-6 py-2.5 bg-wine text-primary-foreground text-sm font-semibold tracking-wider uppercase rounded-sm hover:bg-wine-deep transition-colors"
           >
             Get Started
           </button>
         </div>
 
-        <button
-          className="lg:hidden text-foreground"
-          onClick={() => setMenuOpen(!menuOpen)}
-        >
+        <button className="lg:hidden text-foreground" onClick={() => setMenuOpen(!menuOpen)}>
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-            {menuOpen ? (
-              <path d="M18 6L6 18M6 6l12 12" />
-            ) : (
-              <path d="M3 12h18M3 6h18M3 18h18" />
-            )}
+            {menuOpen ? <path d="M18 6L6 18M6 6l12 12" /> : <path d="M3 12h18M3 6h18M3 18h18" />}
           </svg>
         </button>
       </div>
@@ -75,11 +68,7 @@ export default function Navbar() {
         <div className="lg:hidden bg-background/98 backdrop-blur-md border-t border-border">
           <div className="px-6 py-4 flex flex-col gap-4">
             {navLinks.map((link) => (
-              <button
-                key={link.href}
-                onClick={() => scrollTo(link.href)}
-                className="text-sm tracking-widest uppercase text-muted-foreground hover:text-accent transition-colors text-left"
-              >
+              <button key={link.href} onClick={() => scrollTo(link.href)} className="text-sm tracking-widest uppercase text-muted-foreground hover:text-wine transition-colors text-left">
                 {link.label}
               </button>
             ))}

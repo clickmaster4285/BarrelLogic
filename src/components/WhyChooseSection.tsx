@@ -1,9 +1,5 @@
 import { useEffect, useRef } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import whyImg from "@/assets/why-choose.jpg";
-
-gsap.registerPlugin(ScrollTrigger);
 
 const reasons = [
   { title: "Built for Premium Brands", desc: "Our solutions reflect the sophistication your brand demands." },
@@ -15,30 +11,33 @@ export default function WhyChooseSection() {
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const ctx = gsap.context(() => {
-      gsap.from(".why-card", {
-        scrollTrigger: { trigger: ref.current, start: "top 80%" },
-        y: 40, opacity: 0, duration: 0.8, stagger: 0.2, ease: "power3.out",
+    let cancelled = false;
+    Promise.all([import("gsap"), import("gsap/ScrollTrigger")]).then(([{ default: gsap }, { ScrollTrigger }]) => {
+      if (cancelled) return;
+      gsap.registerPlugin(ScrollTrigger);
+      gsap.from(ref.current!.querySelectorAll(".anim"), {
+        scrollTrigger: { trigger: ref.current, start: "top 85%" },
+        y: 30, opacity: 0, duration: 0.6, stagger: 0.15, ease: "power2.out",
       });
-    }, ref);
-    return () => ctx.revert();
+    });
+    return () => { cancelled = true; };
   }, []);
 
   return (
-    <section ref={ref} className="py-24 md:py-32 px-6 relative overflow-hidden">
-      <div className="absolute inset-0 opacity-15">
+    <section ref={ref} className="py-20 md:py-28 px-6 relative overflow-hidden">
+      <div className="absolute inset-0 opacity-10">
         <img src={whyImg} alt="" className="w-full h-full object-cover" loading="lazy" width={1280} height={854} />
       </div>
-      <div className="absolute inset-0 bg-background/85" />
+      <div className="absolute inset-0 bg-background/90" />
       <div className="relative z-10 max-w-7xl mx-auto text-center">
-        <p className="text-accent text-sm tracking-[0.3em] uppercase mb-4">Why Clickmasters</p>
-        <h2 className="font-serif text-4xl md:text-5xl font-bold text-foreground mb-16">
-          The <span className="text-gradient-gold">Difference</span>
+        <p className="anim text-wine text-sm tracking-[0.3em] uppercase mb-4 font-semibold">Why Clickmasters</p>
+        <h2 className="anim font-serif text-4xl md:text-5xl font-bold text-foreground mb-14">
+          The <span className="text-gradient-wine">Difference</span>
         </h2>
-        <div className="grid md:grid-cols-3 gap-8">
+        <div className="grid md:grid-cols-3 gap-6">
           {reasons.map((r, i) => (
-            <div key={i} className="why-card p-10 bg-card/60 backdrop-blur-sm border border-border rounded-sm hover:border-accent/40 transition-all duration-500">
-              <div className="gold-divider mx-auto mb-6" />
+            <div key={i} className="anim p-8 bg-card/50 backdrop-blur-sm border border-wine/20 rounded-sm hover:border-wine/50 transition-all duration-500">
+              <div className="wine-divider mx-auto mb-5" />
               <h3 className="font-serif text-xl font-semibold text-foreground mb-3">{r.title}</h3>
               <p className="text-muted-foreground text-sm leading-relaxed">{r.desc}</p>
             </div>

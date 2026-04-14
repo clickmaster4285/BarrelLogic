@@ -1,10 +1,6 @@
 import { useEffect, useRef } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import blog1Img from "@/assets/blog1.jpg";
 import blog2Img from "@/assets/blog2.jpg";
-
-gsap.registerPlugin(ScrollTrigger);
 
 const blogs = [
   {
@@ -25,39 +21,42 @@ export default function BlogSection() {
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const ctx = gsap.context(() => {
-      gsap.from(".blog-card", {
-        scrollTrigger: { trigger: ref.current, start: "top 80%" },
-        y: 50, opacity: 0, duration: 0.8, stagger: 0.2, ease: "power3.out",
+    let cancelled = false;
+    Promise.all([import("gsap"), import("gsap/ScrollTrigger")]).then(([{ default: gsap }, { ScrollTrigger }]) => {
+      if (cancelled) return;
+      gsap.registerPlugin(ScrollTrigger);
+      gsap.from(ref.current!.querySelectorAll(".anim"), {
+        scrollTrigger: { trigger: ref.current, start: "top 85%" },
+        y: 30, opacity: 0, duration: 0.6, stagger: 0.15, ease: "power2.out",
       });
-    }, ref);
-    return () => ctx.revert();
+    });
+    return () => { cancelled = true; };
   }, []);
 
   return (
-    <section id="blog" ref={ref} className="py-24 md:py-32 px-6">
+    <section id="blog" ref={ref} className="py-20 md:py-28 px-6">
       <div className="max-w-7xl mx-auto">
-        <div className="text-center mb-16">
-          <p className="text-accent text-sm tracking-[0.3em] uppercase mb-4">Insights</p>
-          <h2 className="font-serif text-4xl md:text-5xl font-bold text-foreground">
-            From the <span className="text-gradient-gold">Cellar</span>
+        <div className="text-center mb-14">
+          <p className="anim text-wine text-sm tracking-[0.3em] uppercase mb-4 font-semibold">Insights</p>
+          <h2 className="anim font-serif text-4xl md:text-5xl font-bold text-foreground">
+            From the <span className="text-gradient-wine">Cellar</span>
           </h2>
         </div>
-        <div className="grid md:grid-cols-2 gap-10">
+        <div className="grid md:grid-cols-2 gap-8">
           {blogs.map((b, i) => (
-            <article key={i} className="blog-card group cursor-pointer">
-              <div className="overflow-hidden rounded-sm mb-6">
+            <article key={i} className="anim group cursor-pointer">
+              <div className="overflow-hidden rounded-sm mb-5">
                 <img
                   src={b.img}
                   alt={b.title}
-                  className="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-700"
+                  className="w-full h-56 object-cover group-hover:scale-105 transition-transform duration-500"
                   loading="lazy"
                   width={800}
                   height={544}
                 />
               </div>
-              <p className="text-accent/60 text-xs tracking-[0.2em] uppercase mb-2">{b.date}</p>
-              <h3 className="font-serif text-2xl font-semibold text-foreground group-hover:text-accent transition-colors mb-3">{b.title}</h3>
+              <p className="text-wine/50 text-xs tracking-[0.2em] uppercase mb-2">{b.date}</p>
+              <h3 className="font-serif text-2xl font-semibold text-foreground group-hover:text-wine transition-colors mb-2">{b.title}</h3>
               <p className="text-muted-foreground text-sm leading-relaxed">{b.excerpt}</p>
             </article>
           ))}
